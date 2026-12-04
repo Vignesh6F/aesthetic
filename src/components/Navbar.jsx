@@ -22,9 +22,10 @@ export default function Navbar() {
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container nav-inner">
-        <a href="#home" className="brand" aria-label="Lumina Aesthetic Clinic home">
-          Lumina<span className="brand-mark">✦</span>
-          <small>Aesthetic Clinic</small>
+        <a href="#home" className="brand" aria-label="Thee Derma Ran Aesthetic Clinic home">
+          <span className="brand-main">Thee Derma</span>
+          <span className="brand-mark">✦</span>
+          <small>Ran</small>
         </a>
 
         <nav className={`nav-links ${open ? 'open' : ''}`} aria-label="Main navigation">

@@ -71,12 +71,12 @@ export default function Booking() {
               <div className="booking-contact-item">
                 <Mail />
                 <div>
-                  <a href="mailto:hello@luminaclinic.com">hello@luminaclinic.com</a>
+                  <a href="mailto:hello@theedermaran.com">hello@theedermaran.com</a>
                 </div>
               </div>
               <div className="booking-contact-item">
                 <Pin />
-                <div>123 Wellness Avenue, Anna Nagar,<br />Chennai, Tamil Nadu 600040</div>
+                <div>Bypass Road, Madurai 3</div>
               </div>
               <div className="booking-contact-item">
                 <Clock />

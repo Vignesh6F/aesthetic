@@ -23,12 +23,12 @@ export default function About() {
         </div>
 
         <div className="about-content">
-          <span className="section-label">About Lumina</span>
+          <span className="section-label">About Thee Derma Ran</span>
           <h2 className="section-heading">
             Where science meets <span className="italic">self-care.</span>
           </h2>
           <p>
-            Lumina Aesthetic Clinic was founded with a simple belief: aesthetic care should be
+            Thee Derma Ran was founded with a simple belief: aesthetic care should be
             safe, honest, and deeply personal. We combine medical expertise with a warm,
             welcoming environment so you feel at ease from the moment you walk in.
           </p>

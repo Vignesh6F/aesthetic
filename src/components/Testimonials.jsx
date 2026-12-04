@@ -1,6 +1,6 @@
 const testimonials = [
   {
-    quote: 'The team at Lumina made me feel so comfortable. My skin has never looked this clear and healthy — I finally feel confident without makeup.',
+    quote: 'The team at Thee Derma Ran made me feel so comfortable. My skin has never looked this clear and healthy — I finally feel confident without makeup.',
     name: 'Priya M.',
     service: 'Skin rejuvenation',
     initial: 'P',

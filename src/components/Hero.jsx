@@ -177,6 +177,31 @@ export default function Hero() {
   }, [goTo])
 
   useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return
+    let wheelLock = false
+    const onWheel = (e) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+      if (Math.abs(delta) < 20) return
+
+      const atFirst = currentRef.current === 0
+      const atLast = currentRef.current === slides.length - 1
+      // At the ends, let the page scroll normally so users can move past the hero.
+      if ((delta > 0 && atLast) || (delta < 0 && atFirst)) return
+
+      e.preventDefault()
+      if (wheelLock || animatingRef.current) return
+      wheelLock = true
+      markInteraction()
+      if (delta > 0) goNext()
+      else goPrev()
+      setTimeout(() => { wheelLock = false }, 900)
+    }
+    stage.addEventListener('wheel', onWheel, { passive: false })
+    return () => stage.removeEventListener('wheel', onWheel)
+  }, [goNext, goPrev, markInteraction])
+
+  useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault()

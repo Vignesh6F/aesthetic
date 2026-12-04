@@ -23,7 +23,9 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <div className="brand">
-              Lumina<span className="brand-mark">✦</span>
+              <span className="brand-main">Thee Derma</span>
+              <span className="brand-mark">✦</span>
+              <small>Ran</small>
             </div>
             <p>
               A calm, modern aesthetic clinic dedicated to skin, hair, and laser treatments
@@ -56,15 +58,15 @@ export default function Footer() {
           <div>
             <h4>Contact</h4>
             <ul className="footer-contact">
-              <li><Pin /><span>123 Wellness Avenue, Anna Nagar, Chennai 600040</span></li>
+              <li><Pin /><span>Bypass Road, Madurai 3</span></li>
               <li><Phone /><a href="tel:+919876543210">+91 98765 43210</a></li>
-              <li><Mail /><a href="mailto:hello@luminaclinic.com">hello@luminaclinic.com</a></li>
+              <li><Mail /><a href="mailto:hello@theedermaran.com">hello@theedermaran.com</a></li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Lumina Aesthetic Clinic. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Thee Derma Ran. All rights reserved.</p>
           <p>Crafted with care for your confidence.</p>
         </div>
       </div>
