@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { scrollToSection } from '../scrollToSection'
 
 const links = [
   { label: 'Home', href: '#home' },
@@ -10,17 +11,23 @@ const links = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [heroActive, setHeroActive] = useState(true)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40)
+      const heroTrack = document.querySelector('.hero-scroll-track')
+      const bounds = heroTrack?.getBoundingClientRect()
+      setHeroActive(Boolean(bounds && bounds.top <= 1 && bounds.bottom > window.innerHeight))
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
-    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+    <header className={`navbar ${scrolled ? 'scrolled' : ''} ${heroActive ? 'hero-active' : ''}`}>
       <div className="container nav-inner">
         <a href="#home" className="brand" aria-label="Thee Derma Ran Aesthetic Clinic home">
           <span className="brand-main">Thee Derma</span>
@@ -34,7 +41,7 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href="#booking" className="btn btn-primary nav-cta" onClick={() => setOpen(false)}>
+          <a href="#booking" className="btn btn-primary nav-cta" onClick={(e) => { e.preventDefault(); setOpen(false); scrollToSection('booking') }}>
             Book a Consultation
           </a>
         </nav>

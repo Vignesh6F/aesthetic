@@ -1,3 +1,7 @@
+import ScrollRevealImage from './ScrollRevealImage'
+import ScrollRevealText from './ScrollRevealText'
+import { scrollToSection } from '../scrollToSection'
+
 const Check = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="m5 13 4 4L19 7" />
@@ -9,20 +13,20 @@ export default function About() {
     <section className="about" id="about">
       <div className="container about-grid">
         <div className="about-image">
-          <div className="about-image-main">
+          <ScrollRevealImage className="about-image-main">
             <img
               src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80"
               alt="Serene aesthetic clinic interior"
               loading="lazy"
             />
-          </div>
+          </ScrollRevealImage>
           <div className="about-badge">
             <div className="badge-number">12<span style={{ fontSize: '0.65em' }}>+</span></div>
             <div className="badge-label">Years of<br />care</div>
           </div>
         </div>
 
-        <div className="about-content">
+        <ScrollRevealText className="about-content">
           <span className="section-label">About Thee Derma Ran</span>
           <h2 className="section-heading">
             Where science meets <span className="italic">self-care.</span>
@@ -61,13 +65,13 @@ export default function About() {
             </div>
           </div>
 
-          <a href="#booking" className="btn btn-primary">Get to know us</a>
+          <a href="#booking" className="btn btn-primary" onClick={(e) => { e.preventDefault(); scrollToSection('booking') }}>Get to know us</a>
 
           <p className="signature">
             Dr. Ananya Sharma
             <span>Founder &amp; Lead Aesthetic Physician</span>
           </p>
-        </div>
+        </ScrollRevealText>
       </div>
     </section>
   )

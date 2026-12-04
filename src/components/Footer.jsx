@@ -1,3 +1,6 @@
+import ScrollRevealText from './ScrollRevealText'
+import { scrollToSection } from '../scrollToSection'
+
 const Phone = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10a16 16 0 0 0 5.9 5.9l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z" />
@@ -21,7 +24,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="footer-grid">
-          <div className="footer-brand">
+          <ScrollRevealText className="footer-brand">
             <div className="brand">
               <span className="brand-main">Thee Derma</span>
               <span className="brand-mark">✦</span>
@@ -31,20 +34,20 @@ export default function Footer() {
               A calm, modern aesthetic clinic dedicated to skin, hair, and laser treatments
               that celebrate your natural beauty.
             </p>
-          </div>
+          </ScrollRevealText>
 
-          <div>
+          <ScrollRevealText>
             <h4>Quick links</h4>
             <ul className="footer-links">
               <li><a href="#home">Home</a></li>
               <li><a href="#services">Services</a></li>
               <li><a href="#about">About</a></li>
               <li><a href="#treatments">Treatments</a></li>
-              <li><a href="#booking">Book a consultation</a></li>
+              <li><a href="#booking" onClick={(e) => { e.preventDefault(); scrollToSection('booking') }}>Book a consultation</a></li>
             </ul>
-          </div>
+          </ScrollRevealText>
 
-          <div>
+          <ScrollRevealText>
             <h4>Services</h4>
             <ul className="footer-links">
               <li><a href="#services">Skin care</a></li>
@@ -53,22 +56,22 @@ export default function Footer() {
               <li><a href="#services">Laser skin treatment</a></li>
               <li><a href="#treatments">Anti-ageing</a></li>
             </ul>
-          </div>
+          </ScrollRevealText>
 
-          <div>
+          <ScrollRevealText>
             <h4>Contact</h4>
             <ul className="footer-contact">
               <li><Pin /><span>Bypass Road, Madurai 3</span></li>
               <li><Phone /><a href="tel:+919876543210">+91 98765 43210</a></li>
               <li><Mail /><a href="mailto:hello@theedermaran.com">hello@theedermaran.com</a></li>
             </ul>
-          </div>
+          </ScrollRevealText>
         </div>
 
-        <div className="footer-bottom">
+        <ScrollRevealText className="footer-bottom">
           <p>© {new Date().getFullYear()} Thee Derma Ran. All rights reserved.</p>
           <p>Crafted with care for your confidence.</p>
-        </div>
+        </ScrollRevealText>
       </div>
     </footer>
   )

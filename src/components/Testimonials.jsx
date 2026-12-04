@@ -1,3 +1,5 @@
+import ScrollRevealText from './ScrollRevealText'
+
 const testimonials = [
   {
     quote: 'The team at Thee Derma Ran made me feel so comfortable. My skin has never looked this clear and healthy — I finally feel confident without makeup.',
@@ -26,7 +28,7 @@ export default function Testimonials() {
   return (
     <section className="testimonials" id="reviews">
       <div className="container">
-        <div className="testimonials-head">
+        <ScrollRevealText className="testimonials-head">
           <span className="section-label">Testimonials</span>
           <h2 className="section-heading">
             Real stories, <span className="italic">real glow.</span>
@@ -34,20 +36,22 @@ export default function Testimonials() {
           <p className="section-intro">
             The kindest words come from the people who trust us with their care.
           </p>
-        </div>
+        </ScrollRevealText>
 
         <div className="testimonial-grid">
           {testimonials.map((t) => (
             <article className="testimonial-card" key={t.name}>
-              <div className="testimonial-stars">★★★★★</div>
-              <p className="testimonial-quote">“{t.quote}”</p>
-              <div className="testimonial-author">
-                <div className={`avatar ${t.tone}`}>{t.initial}</div>
-                <div>
-                  <strong>{t.name}</strong>
-                  <span>{t.service}</span>
+              <ScrollRevealText>
+                <div className="testimonial-stars">★★★★★</div>
+                <p className="testimonial-quote">“{t.quote}”</p>
+                <div className="testimonial-author">
+                  <div className={`avatar ${t.tone}`}>{t.initial}</div>
+                  <div>
+                    <strong>{t.name}</strong>
+                    <span>{t.service}</span>
+                  </div>
                 </div>
-              </div>
+              </ScrollRevealText>
             </article>
           ))}
         </div>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ScrollRevealText from './ScrollRevealText'
 
 const Phone = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -53,7 +54,7 @@ export default function Booking() {
     <section className="booking" id="booking">
       <div className="container">
         <div className="booking-panel">
-          <div className="booking-copy">
+          <ScrollRevealText className="booking-copy">
             <span className="section-label">Book a consultation</span>
             <h2>Begin your <em>glow</em> journey.</h2>
             <p>
@@ -83,9 +84,9 @@ export default function Booking() {
                 <div>Mon – Sat: 10:00 AM – 7:00 PM<br />Sunday: By appointment</div>
               </div>
             </div>
-          </div>
+          </ScrollRevealText>
 
-          <div className="booking-form-wrap">
+          <ScrollRevealText className="booking-form-wrap">
             <h3>Request an appointment</h3>
             <p>We’ll confirm your booking within 24 hours.</p>
 
@@ -132,7 +133,7 @@ export default function Booking() {
 
               <button type="submit" className="btn form-submit">Request Appointment</button>
             </form>
-          </div>
+          </ScrollRevealText>
         </div>
       </div>
     </section>

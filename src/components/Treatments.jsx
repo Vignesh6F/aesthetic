@@ -1,3 +1,6 @@
+import ScrollRevealImage from './ScrollRevealImage'
+import ScrollRevealText from './ScrollRevealText'
+
 const Clock = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="12" cy="12" r="8" />
@@ -54,7 +57,7 @@ export default function Treatments() {
   return (
     <section className="treatments" id="treatments">
       <div className="container">
-        <div className="treatments-head">
+        <ScrollRevealText className="treatments-head">
           <span className="section-label">Popular treatments</span>
           <h2 className="section-heading">
             Loved by our <span className="italic">clients.</span>
@@ -63,15 +66,15 @@ export default function Treatments() {
             A few of our most requested treatments — each performed with care, precision, and
             your comfort in mind.
           </p>
-        </div>
+        </ScrollRevealText>
 
         <div className="treatment-grid">
           {treatments.map((t) => (
             <article className="treatment-card" key={t.title}>
-              <div className="treatment-img">
+              <ScrollRevealImage className="treatment-img">
                 <img src={t.image} alt={t.alt} loading="lazy" />
-              </div>
-              <div className="treatment-body">
+              </ScrollRevealImage>
+              <ScrollRevealText className="treatment-body">
                 <span className="tag">{t.tag}</span>
                 <h3>{t.title}</h3>
                 <p>{t.description}</p>
@@ -79,7 +82,7 @@ export default function Treatments() {
                   <span><Clock /> {t.duration}</span>
                   <span><Spark /> {t.result}</span>
                 </div>
-              </div>
+              </ScrollRevealText>
             </article>
           ))}
         </div>

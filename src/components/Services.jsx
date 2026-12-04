@@ -1,3 +1,5 @@
+import ScrollRevealText from './ScrollRevealText'
+
 const SkinIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
     <path d="M12 3c-3 3.5-6 7-6 11a6 6 0 0 0 12 0c0-4-3-7.5-6-11Z" />
@@ -49,7 +51,7 @@ export default function Services() {
   return (
     <section className="services" id="services">
       <div className="container">
-        <div className="services-head">
+        <ScrollRevealText className="services-head">
           <div>
             <span className="section-label">What we do</span>
             <h2 className="section-heading">
@@ -60,18 +62,20 @@ export default function Services() {
             Every face and every story is different. We begin with a thorough consultation and
             build a plan around your goals, your skin, and your lifestyle.
           </p>
-        </div>
+        </ScrollRevealText>
 
         <div className="service-grid">
           {services.map(({ number, Icon, title, description, items }) => (
             <article className="service-card" key={title}>
-              <span className="service-number">{number}</span>
-              <div className="service-icon"><Icon /></div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <ul className="service-list">
-                {items.map((item) => <li key={item}>{item}</li>)}
-              </ul>
+              <ScrollRevealText>
+                <span className="service-number">{number}</span>
+                <div className="service-icon"><Icon /></div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <ul className="service-list">
+                  {items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </ScrollRevealText>
             </article>
           ))}
         </div>

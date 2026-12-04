@@ -1,26 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { scrollToSection } from '../scrollToSection'
 
 const slides = [
   {
-    key: 'skin',
-    word: 'Skin',
-    label: '01 — Skin treatments',
-    title: 'Glow from the inside out.',
-    description: 'Medical facials, peels and skin renewal plans that reveal a clearer, calmer, brighter you.',
-    color: '#C2B0DC',
-    accent: '#8A6FA8',
-    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=85',
-    floats: [
-      'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=420&q=80',
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=420&q=80',
-    ],
-    stat: '12+',
-    statLabel: 'skin protocols',
-  },
-  {
     key: 'hair',
     word: 'Hair',
-    label: '02 — Hair restoration',
+    label: '01 — Hair restoration',
     title: 'Fuller hair. Renewed confidence.',
     description: 'PRP therapy, scalp treatments and personalised hair plans using your body’s own healing power.',
     color: '#B4D58A',
@@ -32,6 +17,22 @@ const slides = [
     ],
     stat: '5,000+',
     statLabel: 'happy clients',
+  },
+  {
+    key: 'skin',
+    word: 'Skin',
+    label: '02 — Skin treatments',
+    title: 'Glow from the inside out.',
+    description: 'Medical facials, peels and skin renewal plans that reveal a clearer, calmer, brighter you.',
+    color: '#C2B0DC',
+    accent: '#8A6FA8',
+    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=85',
+    floats: [
+      'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=420&q=80',
+      'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=420&q=80',
+    ],
+    stat: '12+',
+    statLabel: 'skin protocols',
   },
   {
     key: 'laser',
@@ -87,22 +88,15 @@ export default function Hero() {
   const [current, setCurrent] = useState(0)
   const [incoming, setIncoming] = useState(null)
   const [anim, setAnim] = useState(null)
-  const [pausedUntil, setPausedUntil] = useState(0)
+  const trackRef = useRef(null)
   const stageRef = useRef(null)
   const rafRef = useRef(null)
   const animatingRef = useRef(false)
   const currentRef = useRef(0)
-  const pausedRef = useRef(0)
   const pointerRef = useRef(null)
 
   const reduceMotion = typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  const markInteraction = useCallback(() => {
-    const until = performance.now() + 6000
-    pausedRef.current = until
-    setPausedUntil(until)
-  }, [])
 
   const clearAnim = useCallback(() => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current)
@@ -155,67 +149,53 @@ export default function Hero() {
     rafRef.current = requestAnimationFrame(tick)
   }, [reduceMotion])
 
-  const goNext = useCallback(() => goTo(currentRef.current + 1, 1), [goTo])
-  const goPrev = useCallback(() => goTo(currentRef.current - 1, -1), [goTo])
+  const scrollToSlide = useCallback((target) => {
+    const track = trackRef.current
+    if (!track) return
+    const top = track.getBoundingClientRect().top + window.scrollY
+    const index = clamp(target, 0, slides.length - 1)
+    window.scrollTo({ top: top + index * window.innerHeight, behavior: reduceMotion ? 'auto' : 'smooth' })
+  }, [reduceMotion])
+
+  const goNext = useCallback(() => scrollToSlide(currentRef.current + 1), [scrollToSlide])
+  const goPrev = useCallback(() => scrollToSlide(currentRef.current - 1), [scrollToSlide])
 
   useEffect(() => {
     currentRef.current = current
+    document.documentElement.style.setProperty('--hero-nav-color', slides[current].color)
   }, [current])
 
   useEffect(() => {
-    pausedRef.current = pausedUntil
-  }, [pausedUntil])
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      if (document.hidden) return
-      if (performance.now() < pausedRef.current) return
-      if (animatingRef.current) return
-      goTo(currentRef.current + 1, 1)
-    }, 2600)
-    return () => clearInterval(id)
-  }, [goTo])
-
-  useEffect(() => {
-    const stage = stageRef.current
-    if (!stage) return
-    let wheelLock = false
-    const onWheel = (e) => {
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
-      if (Math.abs(delta) < 20) return
-
-      const atFirst = currentRef.current === 0
-      const atLast = currentRef.current === slides.length - 1
-      // At the ends, let the page scroll normally so users can move past the hero.
-      if ((delta > 0 && atLast) || (delta < 0 && atFirst)) return
-
-      e.preventDefault()
-      if (wheelLock || animatingRef.current) return
-      wheelLock = true
-      markInteraction()
-      if (delta > 0) goNext()
-      else goPrev()
-      setTimeout(() => { wheelLock = false }, 900)
+    const track = trackRef.current
+    if (!track) return
+    const updateSlideFromScroll = () => {
+      const trackTop = track.getBoundingClientRect().top + window.scrollY
+      const progress = Math.max(0, window.scrollY - trackTop)
+      const next = clamp(Math.floor((progress + 1) / window.innerHeight), 0, slides.length - 1)
+      if (next !== currentRef.current && !animatingRef.current) goTo(next, next > currentRef.current ? 1 : -1)
     }
-    stage.addEventListener('wheel', onWheel, { passive: false })
-    return () => stage.removeEventListener('wheel', onWheel)
-  }, [goNext, goPrev, markInteraction])
+    updateSlideFromScroll()
+    window.addEventListener('scroll', updateSlideFromScroll, { passive: true })
+    window.addEventListener('resize', updateSlideFromScroll)
+    return () => {
+      window.removeEventListener('scroll', updateSlideFromScroll)
+      window.removeEventListener('resize', updateSlideFromScroll)
+    }
+  }, [goTo])
 
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault()
-        markInteraction()
         goNext()
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault()
-        markInteraction()
         goPrev()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [goNext, goPrev, markInteraction])
+  }, [goNext, goPrev])
 
   useEffect(() => {
     const stage = stageRef.current
@@ -232,7 +212,6 @@ export default function Hero() {
       const dy = e.clientY - p.y
       pointerRef.current = null
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-        markInteraction()
         if (dx < 0) goNext()
         else goPrev()
       }
@@ -247,7 +226,7 @@ export default function Hero() {
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onCancel)
     }
-  }, [goNext, goPrev, markInteraction])
+  }, [goNext, goPrev])
 
   useEffect(() => () => clearAnim(), [clearAnim])
 
@@ -288,6 +267,7 @@ export default function Hero() {
   }
 
   return (
+    <div className="hero-scroll-track" ref={trackRef}>
     <section className="hero hero-slider" id="home" ref={stageRef}>
       {visibleIndices.map((index) => {
         const slide = slides[index]
@@ -311,7 +291,7 @@ export default function Hero() {
                 <h1>{slide.title}</h1>
                 <p>{slide.description}</p>
                 <div className="clinic-hero-actions">
-                  <a href="#booking" className="btn btn-primary">Book a consultation</a>
+                  <a href="#booking" className="btn btn-primary" onClick={(e) => { e.preventDefault(); scrollToSection('booking') }}>Book a consultation</a>
                   <a href="#services" className="btn btn-ghost">Explore treatments</a>
                 </div>
               </div>
@@ -346,7 +326,7 @@ export default function Hero() {
           className="clinic-arrow prev"
           type="button"
           aria-label="Previous treatment"
-          onClick={(e) => { e.stopPropagation(); markInteraction(); goPrev() }}
+          onClick={(e) => { e.stopPropagation(); goPrev() }}
         >
           <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M24 14H4M12 6l-8 8 8 8" />
@@ -362,7 +342,7 @@ export default function Hero() {
               aria-selected={i === current}
               aria-current={i === current ? 'true' : undefined}
               className={`clinic-tab ${i === current ? 'active' : ''}`}
-              onClick={(e) => { e.stopPropagation(); markInteraction(); goTo(i, i > current ? 1 : -1) }}
+              onClick={(e) => { e.stopPropagation(); scrollToSlide(i) }}
             >
               {s.word}
             </button>
@@ -376,13 +356,13 @@ export default function Hero() {
           />
         </div>
 
-        <a href="#booking" className="clinic-shop" onClick={markInteraction}>Book now</a>
+        {/* <a href="#booking" className="clinic-shop" onClick={markInteraction}>Book now</a> */}
 
         <button
           className="clinic-arrow next"
           type="button"
           aria-label="Next treatment"
-          onClick={(e) => { e.stopPropagation(); markInteraction(); goNext() }}
+          onClick={(e) => { e.stopPropagation(); goNext() }}
         >
           <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 14h20M16 6l8 8-8 8" />
@@ -390,6 +370,7 @@ export default function Hero() {
         </button>
       </div>
     </section>
+    </div>
   )
 }
 
