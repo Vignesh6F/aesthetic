@@ -84,6 +84,19 @@ function cover(t) {
   return 1
 }
 
+// Smaller value = less wheel/scroll distance needed per slide transition.
+const SLIDE_SCROLL_VH = 0.55
+
+const getTrackStep = () => window.innerHeight * SLIDE_SCROLL_VH
+
+const getSlideIndexForScroll = (track, slideCount) => {
+  const trackTop = track.getBoundingClientRect().top + window.scrollY
+  const progress = Math.max(0, window.scrollY - trackTop)
+  const step = getTrackStep()
+  if (step <= 0) return 0
+  return clamp(Math.round(progress / step), 0, slideCount - 1)
+}
+
 export default function Hero() {
   const [current, setCurrent] = useState(0)
   const [incoming, setIncoming] = useState(null)
@@ -106,6 +119,8 @@ export default function Hero() {
     setIncoming(null)
   }, [])
 
+  const goToRef = useRef(null)
+
   const goTo = useCallback((target, forcedDir) => {
     const from = currentRef.current
     const next = (target + slides.length) % slides.length
@@ -126,7 +141,7 @@ export default function Hero() {
     setAnim({ from, to: next, dir })
 
     const start = performance.now()
-    const duration = 970
+    const duration = 680
 
     const tick = (now) => {
       const t = clamp((now - start) / duration, 0, 1)
@@ -143,18 +158,44 @@ export default function Hero() {
         setAnim(null)
         setIncoming(null)
         rafRef.current = null
+
+        // Wheel/trackpad scrolling can move past multiple slides while an animation runs.
+        // Re-sync to the actual scroll position so the slider doesn't get stuck.
+        const track = trackRef.current
+        if (track) {
+          const targetSlide = getSlideIndexForScroll(track, slides.length)
+          if (targetSlide !== next) {
+            const distance = Math.abs(targetSlide - next)
+            requestAnimationFrame(() => {
+              if (animatingRef.current || !trackRef.current) return
+              if (distance > 1) {
+                // Fast scroll skipped multiple slides: snap to avoid a long catch-up chain.
+                currentRef.current = targetSlide
+                setCurrent(targetSlide)
+                setIncoming(null)
+                setAnim(null)
+              } else {
+                goToRef.current?.(targetSlide, targetSlide > next ? 1 : -1)
+              }
+            })
+          }
+        }
       }
     }
 
     rafRef.current = requestAnimationFrame(tick)
   }, [reduceMotion])
 
+  useEffect(() => {
+    goToRef.current = goTo
+  }, [goTo])
+
   const scrollToSlide = useCallback((target) => {
     const track = trackRef.current
     if (!track) return
     const top = track.getBoundingClientRect().top + window.scrollY
     const index = clamp(target, 0, slides.length - 1)
-    window.scrollTo({ top: top + index * window.innerHeight, behavior: reduceMotion ? 'auto' : 'smooth' })
+    window.scrollTo({ top: top + index * getTrackStep(), behavior: reduceMotion ? 'auto' : 'smooth' })
   }, [reduceMotion])
 
   const goNext = useCallback(() => scrollToSlide(currentRef.current + 1), [scrollToSlide])
@@ -169,9 +210,7 @@ export default function Hero() {
     const track = trackRef.current
     if (!track) return
     const updateSlideFromScroll = () => {
-      const trackTop = track.getBoundingClientRect().top + window.scrollY
-      const progress = Math.max(0, window.scrollY - trackTop)
-      const next = clamp(Math.floor((progress + 1) / window.innerHeight), 0, slides.length - 1)
+      const next = getSlideIndexForScroll(track, slides.length)
       if (next !== currentRef.current && !animatingRef.current) goTo(next, next > currentRef.current ? 1 : -1)
     }
     updateSlideFromScroll()

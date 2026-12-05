@@ -1217,7 +1217,8 @@ ul {
 /* Blendy-style treatment slider hero */
 .hero-scroll-track {
   position: relative;
-  height: 400vh;
+  /* 100vh sticky + (slides-1) * 55vh scroll distance */
+  height: 210vh;
 }
 
 .hero-slider {
