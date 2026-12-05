@@ -62,7 +62,7 @@ export default function Footer() {
             <h4>Contact</h4>
             <ul className="footer-contact">
               <li><Pin /><span>Bypass Road, Madurai 3</span></li>
-              <li><Phone /><a href="tel:+919876543210">+91 98765 43210</a></li>
+              <li><Phone /><a href="tel:+918939333233">+91 89393 33233</a></li>
               <li><Mail /><a href="mailto:hello@theedermaran.com">hello@theedermaran.com</a></li>
             </ul>
           </ScrollRevealText>

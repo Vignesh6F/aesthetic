@@ -34,9 +34,12 @@ export default function Booking() {
     phone: '',
     email: '',
     service: '',
+    date: '',
+    time: '',
     message: '',
   })
   const [submitted, setSubmitted] = useState(false)
+  const today = new Date().toISOString().split('T')[0]
 
   const onChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
@@ -44,10 +47,33 @@ export default function Booking() {
 
   const onSubmit = (e) => {
     e.preventDefault()
-    // Frontend-only demo: show a success state. Connect to your backend or
-    // a form service (e.g. Formspree, WhatsApp, email API) to receive enquiries.
+
+    const clinicWhatsAppNumber = '918939333233'
+    const serviceLabels = {
+      skin: 'Skin care',
+      hair: 'Hair care',
+      'laser-hair-removal': 'Laser hair removal',
+      'laser-skin': 'Laser skin treatment',
+      other: 'Other / Not sure',
+    }
+    const lines = [
+      'New Appointment Request',
+      '',
+      `Name: ${form.name}`,
+      `Phone: ${form.phone}`,
+      `Email: ${form.email || 'Not provided'}`,
+      `Treatment: ${serviceLabels[form.service] || form.service}`,
+      `Preferred Date: ${form.date}`,
+      `Preferred Time: ${form.time}`,
+      `Message: ${form.message || 'Not provided'}`,
+    ]
+
+    const whatsappUrl = `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(lines.join('\n'))}`
+    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    if (!opened) window.location.href = whatsappUrl
+
     setSubmitted(true)
-    setForm({ name: '', phone: '', email: '', service: '', message: '' })
+    setForm({ name: '', phone: '', email: '', service: '', date: '', time: '', message: '' })
   }
 
   return (
@@ -66,7 +92,7 @@ export default function Booking() {
               <div className="booking-contact-item">
                 <Phone />
                 <div>
-                  <a href="tel:+919876543210">+91 98765 43210</a>
+                  <a href="tel:+918939333233">+91 89393 33233</a>
                 </div>
               </div>
               <div className="booking-contact-item">
@@ -92,7 +118,7 @@ export default function Booking() {
 
             {submitted && (
               <div className="form-success" role="status">
-                Thank you! Your enquiry has been noted. We’ll contact you shortly to confirm your appointment.
+                WhatsApp opened with your appointment details. Please press <strong>Send</strong> in WhatsApp to complete your booking request.
               </div>
             )}
 
@@ -123,6 +149,17 @@ export default function Booking() {
                     <option value="laser-skin">Laser skin treatment</option>
                     <option value="other">Other / Not sure</option>
                   </select>
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="date">Preferred date</label>
+                  <input id="date" name="date" type="date" min={today} value={form.date} onChange={onChange} required />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="time">Preferred time</label>
+                  <input id="time" name="time" type="time" value={form.time} onChange={onChange} required />
                 </div>
               </div>
 
