@@ -3,49 +3,129 @@ import { scrollToSection } from '../scrollToSection'
 
 const slides = [
   {
-    key: 'hair',
-    word: 'Hair',
-    label: '01 — Hair restoration',
-    title: 'Fuller hair. Renewed confidence.',
-    description: 'PRP therapy, scalp treatments and personalised hair plans using your body’s own healing power.',
-    color: '#B4D58A',
-    accent: '#6F8B50',
-    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1100&q=85',
+    key: 'clinic',
+    word: 'Derma',
+    label: 'THE DERMA RAN',
+    title: 'Where Skin Health Meets Natural Beauty.',
+    description: 'Personalised care for your skin, hair and aesthetic needs. Discover a thoughtful approach to skincare, hair restoration and aesthetic treatments designed around you.',
+    color: '#3D4C31',
+    accent: '#C5A46D',
+    tone: 'light',
+    image: '/images/hero/hero-clinic.webp',
+    imagePosition: '62% 30%',
     floats: [
-      'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=420&q=80',
-      'https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=420&q=80',
+      'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&fm=webp&w=420&q=80',
+      'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&fm=webp&w=420&q=80',
     ],
-    stat: '5,000+',
-    statLabel: 'happy clients',
-  },
-  {
-    key: 'skin',
-    word: 'Skin',
-    label: '02 — Skin treatments',
-    title: 'Glow from the inside out.',
-    description: 'Medical facials, peels and skin renewal plans that reveal a clearer, calmer, brighter you.',
-    color: '#C2B0DC',
-    accent: '#8A6FA8',
-    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=85',
-    floats: [
-      'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=420&q=80',
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=420&q=80',
-    ],
-    stat: '12+',
-    statLabel: 'skin protocols',
+    stat: 'Skin • Hair',
+    statLabel: 'aesthetic care',
+    primaryCta: { label: 'Discover Our Clinic', href: '#about' },
+    secondaryCta: { label: 'Book a Consultation', href: '#booking' },
   },
   {
     key: 'laser',
     word: 'Laser',
-    label: '03 — Laser treatments',
-    title: 'Precision care. Effortless results.',
-    description: 'Advanced laser hair removal and skin resurfacing with minimal downtime and natural-looking results.',
-    color: '#F2AFC0',
-    accent: '#B76E84',
-    image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1100&q=85',
+    label: '02 — Laser hair removal',
+    title: 'Smooth Skin. Confident You.',
+    description: 'Professional laser hair removal treatments designed for smoother-looking skin.',
+    color: '#3D4C31',
+    accent: '#C5A46D',
+    tone: 'light',
+    image: '/images/hero/hero-laser.webp',
+    imagePosition: 'center 35%',
     floats: [
-      'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=420&q=80',
-      'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=420&q=80',
+      'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&fm=webp&w=420&q=80',
+      'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&fm=webp&w=420&q=80',
+    ],
+    stat: 'Safe',
+    statLabel: 'medical-grade laser',
+  },
+  {
+    key: 'prp',
+    word: 'PRP',
+    label: '03 — PRP hair treatment',
+    title: 'Rediscover Your Hair Confidence.',
+    description: 'Explore advanced PRP treatments designed to support natural hair restoration.',
+    color: '#3D4C31',
+    accent: '#C5A46D',
+    tone: 'light',
+    image: '/images/hero/hero-prp.webp',
+    imagePosition: 'center 35%',
+    floats: [
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&fm=webp&w=420&q=80',
+      'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&fm=webp&w=420&q=80',
+    ],
+    stat: 'PRP',
+    statLabel: 'natural restoration',
+  },
+  {
+    key: 'gfc',
+    word: 'GFC',
+    label: '04 — GFC hair treatment',
+    title: 'Advanced Care for Healthier Hair.',
+    description: 'Explore GFC hair restoration treatments with personalised professional care.',
+    color: '#3D4C31',
+    accent: '#C5A46D',
+    tone: 'light',
+    image: '/images/hero/hero-gfc.webp',
+    imagePosition: 'center 40%',
+    floats: [
+      'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&fm=webp&w=420&q=80',
+      'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&fm=webp&w=420&q=80',
+    ],
+    stat: 'GFC',
+    statLabel: 'advanced hair therapy',
+  },
+  {
+    key: 'brightening',
+    word: 'Glow',
+    label: '05 — Skin brightening',
+    title: 'Let Your Natural Glow Shine.',
+    description: 'Personalised skin treatments designed to improve the appearance of pigmentation and uneven skin tone.',
+    color: '#3D4C31',
+    accent: '#C5A46D',
+    tone: 'light',
+    image: '/images/hero/hero-brightening.webp',
+    imagePosition: 'center 35%',
+    floats: [
+      'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&fm=webp&w=420&q=80',
+      'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&fm=webp&w=420&q=80',
+    ],
+    stat: 'Glow',
+    statLabel: 'visible radiance',
+  },
+  {
+    key: 'rejuvenation',
+    word: 'Renew',
+    label: '06 — Skin rejuvenation',
+    title: 'Refresh Your Skin. Restore Your Glow.',
+    description: 'Discover professional skin rejuvenation treatments designed to improve skin texture and appearance.',
+    color: '#3D4C31',
+    accent: '#C5A46D',
+    tone: 'light',
+    image: '/images/hero/hero-rejuvenation.webp',
+    imagePosition: 'center 35%',
+    floats: [
+      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&fm=webp&w=420&q=80',
+      'https://images.unsplash.com/photo-1573461160327-b450ce3d8e7f?auto=format&fit=crop&fm=webp&w=420&q=80',
+    ],
+    stat: 'Care',
+    statLabel: 'clinical expertise',
+  },
+  {
+    key: 'aesthetic',
+    word: 'Aesthetic',
+    label: '07 — Aesthetic treatments',
+    title: 'Enhance Your Natural Beauty.',
+    description: 'Personalised aesthetic treatments designed to complement your natural features.',
+    color: '#3D4C31',
+    accent: '#C5A46D',
+    tone: 'light',
+    image: '/images/hero/hero-aesthetic.webp',
+    imagePosition: 'center 35%',
+    floats: [
+      'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&fm=webp&w=420&q=80',
+      'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&fm=webp&w=420&q=80',
     ],
     stat: '4.9★',
     statLabel: 'average rating',
@@ -204,6 +284,8 @@ export default function Hero() {
   useEffect(() => {
     currentRef.current = current
     document.documentElement.style.setProperty('--hero-nav-color', slides[current].color)
+    document.documentElement.dataset.heroTone = slides[current].tone || 'light'
+    document.documentElement.dataset.heroBg = slides[current].tone === 'light' ? 'dark' : 'light'
   }, [current])
 
   useEffect(() => {
@@ -297,17 +379,38 @@ export default function Hero() {
         : `inset(0 0 0 ${c * 100}%)`
       drift = -anim.dir * c * 14
     }
+    const dark = s.tone === 'dark'
     return {
       backgroundColor: s.color,
       clipPath: clip,
       ['--drift']: `${drift}vw`,
+      ['--slide-text']: dark ? '#244B3B' : '#F7F5EF',
+      ['--slide-muted']: dark ? '#3F5A4D' : 'rgba(247,245,239,0.88)',
+      ['--slide-line']: dark ? 'rgba(36,75,59,0.28)' : 'rgba(197,164,109,0.45)',
+      ['--slide-word-fill']: dark ? 'rgba(36,75,59,0.10)' : 'rgba(247,245,239,0.18)',
+      ['--slide-word-stroke']: dark ? 'rgba(36,75,59,0.22)' : 'rgba(247,245,239,0.55)',
+      ['--slide-control']: dark ? '#244B3B' : '#F7F5EF',
+      ['--slide-control-muted']: dark ? 'rgba(36,75,59,0.55)' : 'rgba(247,245,239,0.68)',
+      ['--slide-accent']: s.accent || '#C5A46D',
       zIndex: incoming !== null && index === anim?.to ? 1 : 2,
     }
   }
 
+  const activeSlide = slides[current]
+  const heroTone = activeSlide.tone === 'dark' ? 'dark' : 'light'
+
   return (
     <div className="hero-scroll-track" ref={trackRef}>
-    <section className="hero hero-slider" id="home" ref={stageRef}>
+    <section
+      className={`hero hero-slider hero-tone-${heroTone}`}
+      id="home"
+      ref={stageRef}
+      style={{
+        ['--slide-control']: heroTone === 'dark' ? '#244B3B' : '#F7F5EF',
+        ['--slide-control-muted']: heroTone === 'dark' ? 'rgba(36,75,59,0.55)' : 'rgba(247,245,239,0.68)',
+        ['--slide-accent']: '#C5A46D',
+      }}
+    >
       {visibleIndices.map((index) => {
         const slide = slides[index]
         const isActive = index === current
@@ -319,19 +422,39 @@ export default function Hero() {
             aria-hidden={!isActive}
           >
             <div className="clinic-layer clinic-word-layer" style={layerStyle('word', index)}>
-              <span className="clinic-word" style={{ color: 'rgba(255,255,255,0.55)', WebkitTextStroke: '1.5px rgba(255,255,255,0.95)' }}>
+              <span className="clinic-word" style={{ color: 'var(--slide-word-fill)', WebkitTextStroke: '1.5px var(--slide-word-stroke)' }}>
                 {slide.word}
               </span>
             </div>
 
             <div className="clinic-layer clinic-copy-layer" style={layerStyle('copy', index)}>
               <div className="clinic-copy-inner">
-                <span className="clinic-eyebrow">{slide.label}</span>
-                <h1>{slide.title}</h1>
-                <p>{slide.description}</p>
+                <span className="clinic-eyebrow" style={{ color: 'var(--slide-accent, #C5A46D)', textShadow: slide.tone === 'dark' ? 'none' : undefined }}>{slide.label}</span>
+                <h1 style={{ color: 'var(--slide-text)', textShadow: slide.tone === 'dark' ? 'none' : undefined }}>{slide.title}</h1>
+                <p style={{ color: 'var(--slide-muted)', textShadow: slide.tone === 'dark' ? 'none' : undefined }}>{slide.description}</p>
                 <div className="clinic-hero-actions">
-                  <a href="#booking" className="btn btn-primary" onClick={(e) => { e.preventDefault(); scrollToSection('booking') }}>Book a consultation</a>
-                  <a href="#services" className="btn btn-ghost">Explore treatments</a>
+                  <a
+                    href={slide.primaryCta?.href || '#booking'}
+                    className="btn btn-primary hero-cta-primary"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      scrollToSection((slide.primaryCta?.href || '#booking').replace('#', ''))
+                    }}
+                  >
+                    {slide.primaryCta?.label || 'Book a consultation'}
+                  </a>
+                  <a
+                    href={slide.secondaryCta?.href || '#services'}
+                    className={`btn ${slide.tone === 'dark' ? 'btn-outline' : 'btn-ghost'}`}
+                    onClick={(e) => {
+                      if ((slide.secondaryCta?.href || '#services').startsWith('#')) {
+                        e.preventDefault()
+                        scrollToSection((slide.secondaryCta?.href || '#services').replace('#', ''))
+                      }
+                    }}
+                  >
+                    {slide.secondaryCta?.label || 'Explore treatments'}
+                  </a>
                 </div>
               </div>
             </div>
@@ -339,20 +462,27 @@ export default function Hero() {
             <div className="clinic-layer clinic-visual-layer" style={layerStyle('visual', index)}>
               <div className="clinic-visual">
                 <div className="clinic-arch">
-                  <img src={slide.image} alt={`${slide.word} treatment at the clinic`} />
+                  <img
+                    src={slide.image}
+                    alt={`${slide.title} - The Derma Ran`}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                    decoding="async"
+                    style={slide.imagePosition ? { objectPosition: slide.imagePosition } : undefined}
+                  />
                 </div>
                 <div className="clinic-float clinic-float-a" style={layerStyle('floatA', index)}>
-                  <img src={slide.floats[0]} alt="" />
+                  <img src={slide.floats[0]} alt="" loading="lazy" decoding="async" />
                 </div>
                 <div className="clinic-float clinic-float-b" style={layerStyle('floatB', index)}>
-                  <img src={slide.floats[1]} alt="" />
+                  <img src={slide.floats[1]} alt="" loading="lazy" decoding="async" />
                 </div>
-                <div className="clinic-orbit clinic-orbit-a" />
-                <div className="clinic-orbit clinic-orbit-b" />
+                <div className="clinic-orbit clinic-orbit-a" style={{ borderColor: 'var(--slide-line)' }} />
+                <div className="clinic-orbit clinic-orbit-b" style={{ borderColor: 'var(--slide-line)' }} />
               </div>
             </div>
 
-            <div className="clinic-stat" style={layerStyle('stat', index)}>
+            <div className="clinic-stat" style={{ ...layerStyle('stat', index), color: 'var(--slide-text)' }}>
               <span>{slide.stat}</span>
               <small>{slide.statLabel}</small>
             </div>

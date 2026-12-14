@@ -28,22 +28,22 @@ const services = [
     number: '01',
     Icon: SkinIcon,
     title: 'Skin Care',
-    description: 'Personalized treatments that restore clarity, hydration, and a healthy glow from within.',
-    items: ['Medical facials', 'Chemical peels', 'Acne & scar management', 'Anti-ageing therapy'],
+    description: 'Personalized treatments that restore clarity, hydration, and a healthy, even-toned glow from within.',
+    items: ['Skin lightening & brightening', 'Medical facials & peels', 'Acne & scar management', 'Anti-ageing therapy'],
   },
   {
     number: '02',
     Icon: HairIcon,
     title: 'Hair Care',
-    description: 'Targeted solutions for hair loss, texture, and scalp health — designed for real, lasting results.',
-    items: ['PRP hair restoration', 'Hair transplant', 'Scalp treatments', 'Keratin & smoothing'],
+    description: 'Targeted solutions for hair fall, thinning, and scalp health — designed for real, lasting results.',
+    items: ['PRP & GFC hair restoration', 'Hair fall control therapy', 'Scalp rejuvenation', 'Hair growth treatments'],
   },
   {
     number: '03',
     Icon: LaserIcon,
     title: 'Laser Treatments',
     description: 'Cutting-edge laser technology for precise, effective results with minimal downtime.',
-    items: ['Laser hair removal', 'Skin resurfacing', 'Pigmentation & tattoo removal', 'Laser toning'],
+    items: ['Laser hair removal', 'Skin resurfacing', 'Pigmentation reduction', 'Laser toning'],
   },
 ]
 
