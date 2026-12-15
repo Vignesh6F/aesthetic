@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { scrollToSection } from '../scrollToSection'
+import { createWhatsAppUrl } from '../whatsapp'
+import { WhatsAppIcon } from './WhatsAppLink'
 
 const links = [
   { label: 'Home', href: '#home' },
@@ -29,10 +31,9 @@ export default function Navbar() {
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''} ${heroActive ? 'hero-active' : ''}`}>
       <div className="container nav-inner">
-        <a href="#home" className="brand" aria-label="Thee Derma Ran Aesthetic Clinic home">
+        <a href="#home" className="brand adln-brand" aria-label="Thee Derma Ran Aesthetic Clinic home">
           <span className="brand-main">Thee Derma</span>
-          <span className="brand-mark">✦</span>
-          <small>Ran</small>
+          <small>Ran Aesthetic Clinic</small>
         </a>
 
         <nav className={`nav-links ${open ? 'open' : ''}`} aria-label="Main navigation">
@@ -41,10 +42,21 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href="#booking" className="btn btn-primary nav-cta" onClick={(e) => { e.preventDefault(); setOpen(false); scrollToSection('booking') }}>
-            Book a Consultation
+          <a href="#booking" className="nav-cta" onClick={(e) => { e.preventDefault(); setOpen(false); scrollToSection('booking') }}>
+            Book
           </a>
         </nav>
+
+        <div className="adln-nav-actions" aria-label="Quick actions">
+          <a
+            href={createWhatsAppUrl('Hi, I would like to know more about your treatments.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Thee Derma Ran on WhatsApp"
+          >
+            <WhatsAppIcon />
+          </a>
+        </div>
 
         <button
           className="nav-toggle"

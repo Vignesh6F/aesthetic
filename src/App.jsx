@@ -6,6 +6,7 @@ import Treatments from './components/Treatments'
 import Testimonials from './components/Testimonials'
 import Booking from './components/Booking'
 import Footer from './components/Footer'
+import WhatsAppLink from './components/WhatsAppLink'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Booking />
       </main>
       <Footer />
+      <WhatsAppLink />
     </div>
   )
 }

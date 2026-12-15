@@ -189,18 +189,34 @@ export default function Treatments() {
           </p>
         </ScrollRevealText>
 
-        <ScrollRevealText className="treatment-group-head">
-          <span className="section-label">Skin treatments</span>
-          <h3 className="treatment-group-title">Advanced solutions for healthy, radiant skin.</h3>
-        </ScrollRevealText>
+        <div className="treatment-section-banner">
+          <img
+            src="/images/treatments/skin-prp.webp"
+            alt="Dermatologist performing a professional skin treatment"
+            loading="lazy"
+            decoding="async"
+          />
+          <ScrollRevealText className="treatment-group-head">
+            <span className="section-label">Skin treatments</span>
+            <h3 className="treatment-group-title">Advanced solutions for healthy, radiant skin.</h3>
+          </ScrollRevealText>
+        </div>
         <div className="treatment-grid">
           {skinTreatments.map((t) => <TreatmentCard key={t.title} t={t} />)}
         </div>
 
-        <ScrollRevealText className="treatment-group-head treatment-group-head-spaced">
-          <span className="section-label">Hair treatments</span>
-          <h3 className="treatment-group-title">Restore strength, density, and confidence.</h3>
-        </ScrollRevealText>
+        <div className="treatment-section-banner treatment-section-banner-spaced">
+          <img
+            src="/images/treatments/hair-banner.jpg"
+            alt="Healthy, glossy hair"
+            loading="lazy"
+            decoding="async"
+          />
+          <ScrollRevealText className="treatment-group-head">
+            <span className="section-label">Hair treatments</span>
+            <h3 className="treatment-group-title">Restore strength, density, and confidence.</h3>
+          </ScrollRevealText>
+        </div>
         <div className="treatment-grid">
           {hairTreatments.map((t) => <TreatmentCard key={t.title} t={t} />)}
         </div>

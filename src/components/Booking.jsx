@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ScrollRevealText from './ScrollRevealText'
+import { createWhatsAppUrl } from '../whatsapp'
 
 const Phone = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -48,7 +49,6 @@ export default function Booking() {
   const onSubmit = (e) => {
     e.preventDefault()
 
-    const clinicWhatsAppNumber = '918939333233'
     const serviceLabels = {
       skin: 'Skin care',
       hair: 'Hair care',
@@ -68,9 +68,13 @@ export default function Booking() {
       `Message: ${form.message || 'Not provided'}`,
     ]
 
-    const whatsappUrl = `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(lines.join('\n'))}`
-    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
-    if (!opened) window.location.href = whatsappUrl
+    const whatsappUrl = createWhatsAppUrl(lines.join('\n'))
+    const whatsappWindow = window.open(whatsappUrl, '_blank')
+    if (whatsappWindow) {
+      whatsappWindow.opener = null
+    } else {
+      window.location.assign(whatsappUrl)
+    }
 
     setSubmitted(true)
     setForm({ name: '', phone: '', email: '', service: '', date: '', time: '', message: '' })
@@ -118,7 +122,7 @@ export default function Booking() {
 
             {submitted && (
               <div className="form-success" role="status">
-                WhatsApp opened with your appointment details. Please press <strong>Send</strong> in WhatsApp to complete your booking request.
+                Your appointment details are ready in WhatsApp for +91 89393 33233. Review the message and press <strong>Send</strong> to deliver your request.
               </div>
             )}
 
@@ -168,7 +172,7 @@ export default function Booking() {
                 <textarea id="message" name="message" value={form.message} onChange={onChange} placeholder="Tell us about your concern or preferred time..." />
               </div>
 
-              <button type="submit" className="btn form-submit">Request Appointment</button>
+              <button type="submit" className="btn form-submit">Send Request on WhatsApp</button>
             </form>
           </ScrollRevealText>
         </div>
