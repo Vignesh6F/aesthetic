@@ -2,6 +2,18 @@ import { useState } from 'react'
 import ScrollRevealText from './ScrollRevealText'
 import { createWhatsAppUrl } from '../whatsapp'
 
+const appointmentTimes = [
+  '10:00 AM',
+  '11:00 AM',
+  '12:00 PM',
+  '1:00 PM',
+  '2:00 PM',
+  '3:00 PM',
+  '4:00 PM',
+  '5:00 PM',
+  '6:00 PM',
+]
+
 const Phone = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10a16 16 0 0 0 5.9 5.9l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z" />
@@ -163,7 +175,12 @@ export default function Booking() {
                 </div>
                 <div className="form-group">
                   <label htmlFor="time">Preferred time</label>
-                  <input id="time" name="time" type="time" value={form.time} onChange={onChange} required />
+                  <select id="time" name="time" value={form.time} onChange={onChange} required>
+                    <option value="">Select a time</option>
+                    {appointmentTimes.map((time) => (
+                      <option key={time} value={time}>{time}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
